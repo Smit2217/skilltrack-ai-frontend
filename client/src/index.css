@@ -312,6 +312,21 @@ h3 { margin-top: 7px; font: 600 17px "Space Grotesk", sans-serif; letter-spacing
 .empty-state h1 { margin-top: 12px; }
 .empty-state p { max-width: 420px; margin: 14px 0 22px; color: #819081; font-size: 13px; line-height: 1.7; }
 .empty-state .demo-label { margin-top: 24px; }
+.auth-backdrop { position: fixed; z-index: 60; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(32,38,33,.28); backdrop-filter: blur(8px); animation: fade-in .18s var(--ease-out) both; }
+.auth-panel { position: relative; width: min(100%, 390px); padding: 28px; border: 1px solid rgba(255,255,255,.7); border-radius: 20px; background: rgba(252,253,250,.94); box-shadow: 0 24px 70px rgba(32,38,33,.2); animation: rise-in .22s var(--ease-out) both; }
+.auth-close { position: absolute; top: 15px; right: 15px; display: grid; place-items: center; width: 28px; height: 28px; color: #839083; border: 0; border-radius: 8px; background: var(--paper-2); }
+.auth-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 25px; }
+.auth-brand img { width: 25px; height: 25px; }
+.auth-brand span { font: 700 14px \"Space Grotesk\", sans-serif; letter-spacing: -.04em; }
+.auth-panel h2 { margin-top: 10px; font: 600 25px \"Space Grotesk\", sans-serif; letter-spacing: -.06em; }
+.auth-panel > p { margin: 9px 0 21px; color: #849084; font-size: 11px; line-height: 1.6; }
+.auth-panel label { display: block; margin-top: 13px; color: #718071; font: 600 10px \"Space Grotesk\", sans-serif; }
+.auth-panel input { display: block; width: 100%; height: 38px; padding: 0 11px; margin-top: 6px; border: 1px solid var(--line); border-radius: 9px; outline: 0; background: rgba(255,255,255,.8); color: var(--ink); font-size: 11px; }
+.auth-panel input:focus { border-color: var(--lime-deep); box-shadow: 0 0 0 3px #eff8da; }
+.auth-error { padding: 9px; margin-top: 12px; border-radius: 8px; background: #f6e5e4; color: #a35e5b; font-size: 10px; }
+.auth-panel .button { margin-top: 19px; }
+.auth-footnote { display: block; margin-top: 16px; color: #98a198; font-size: 9px; line-height: 1.5; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
 @keyframes rise-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
