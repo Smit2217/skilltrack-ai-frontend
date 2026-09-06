@@ -9,3 +9,10 @@
 - [x] Run frontend type checking and production build.
 - [ ] Start the FastAPI backend and set `VITE_API_URL` for the deployment environment.
 - [ ] Verify the frontend origin is included in the backend CORS allow-list before production use.
+
+## Public GitHub publishing
+
+- [ ] Review tracked files for secrets, databases, build artifacts, and generated local files.
+- [ ] Create a public GitHub repository named `skilltrack-ai-frontend`.
+- [ ] Commit the connected frontend and push the `main` branch.
+- [ ] Verify the public repository URL and default branch.
