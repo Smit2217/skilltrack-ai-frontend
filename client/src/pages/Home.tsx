@@ -12,10 +12,10 @@ import { useSkillTrackData, type LiveGap, type LiveSkill } from "@/hooks/useSkil
 import { login, logout } from "@/lib/api";
 
 const assets = {
-  mark: "/manus-storage/skilltrack-signal-mark_3f05a2ba.png",
-  orb: "/manus-storage/skilltrack-evidence-orb_4f9c6957.png",
-  roadmap: "/manus-storage/skilltrack-roadmap-object_fde052a6.png",
-  mentor: "/manus-storage/skilltrack-mentor-insight_db45fdd5.png",
+  mark: "/assets/skilltrack-signal-mark.svg",
+  orb: "/assets/skilltrack-evidence-orb.png",
+  roadmap: "/assets/skilltrack-roadmap-object.png",
+  mentor: "/assets/skilltrack-mentor-insight.png",
 };
 
 const skills = [
@@ -173,6 +173,6 @@ export default function Home() {
   const [faculty, setFaculty] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
-  const page = useMemo(() => { if (faculty) return <FacultyView />; if (active === "Overview") return <StudentOverview setActive={setActive} live={live} />; if (active === "My skills") return <SkillsView setActive={setActive} live={live} />; if (active === "Roadmap") return <RoadmapView />; if (active === "Career path") return <CareerView setActive={setActive} live={live} />; return <PlaceholderView active={active} setActive={setActive} />; }, [active, faculty]);
+  const page = useMemo(() => { if (faculty) return <FacultyView />; if (active === "Overview") return <StudentOverview setActive={setActive} live={live} />; if (active === "My skills") return <SkillsView setActive={setActive} live={live} />; if (active === "Roadmap") return <RoadmapView />; if (active === "Career path") return <CareerView setActive={setActive} live={live} />; return <PlaceholderView active={active} setActive={setActive} />; }, [active, faculty, live]);
   return <div className="app-shell"><Sidebar active={active} setActive={setActive} faculty={faculty} setFaculty={setFaculty} open={menuOpen} setOpen={setMenuOpen} /><main className="main-shell"><Topbar setOpen={setMenuOpen} faculty={faculty} onOpenAuth={() => setAuthOpen(true)} /><div className="page-canvas">{page}</div><footer className="site-footer"><span><span className="live-dot" /> SkillTrack AI · Signal Glass system</span><span>{live.loading ? "Syncing FastAPI data…" : live.connected ? "Live FastAPI data" : "Demo layer · FastAPI ready"}</span></footer></main>{authOpen && <AuthPanel onClose={() => setAuthOpen(false)} onSuccess={() => { setAuthOpen(false); void live.refresh(); }} />}</div>;
 }

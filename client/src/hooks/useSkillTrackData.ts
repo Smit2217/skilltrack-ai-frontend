@@ -18,13 +18,18 @@ export function useSkillTrackData() {
     if (!localStorage.getItem("skilltrack_token")) return;
     setLoading(true); setError(null);
     try {
-      const [nextProfile, nextSkills, nextGaps, nextRoadmap] = await Promise.all([
+      const [nextProfile, nextSkills] = await Promise.all([
         apiRequest<StudentProfile>("/api/student/profile"),
         apiRequest<LiveSkill[]>("/api/student/skills"),
+      ]);
+      const [gapsResult, roadmapResult] = await Promise.allSettled([
         apiRequest<LiveGap[]>("/api/student/skill-gaps"),
         apiRequest<unknown[]>("/api/student/roadmap"),
       ]);
-      setProfile(nextProfile); setSkills(nextSkills); setGaps(nextGaps); setRoadmap(nextRoadmap);
+      setProfile(nextProfile);
+      setSkills(nextSkills);
+      setGaps(gapsResult.status === "fulfilled" ? gapsResult.value : []);
+      setRoadmap(roadmapResult.status === "fulfilled" ? roadmapResult.value : []);
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Could not load live SkillTrack data");
     } finally { setLoading(false); }
