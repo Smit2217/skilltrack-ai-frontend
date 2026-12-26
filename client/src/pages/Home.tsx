@@ -874,7 +874,7 @@ function ProjectsView({ live, openEvidence }: { live: ReturnType<typeof useSkill
                 <strong>{p.title}</strong>
                 {p.description && <small>{p.description}</small>}
                 <div className="data-card-meta">
-                  <span className="tag-chip live">{p.status}</span>
+                  <span className="tag-chip live">{p.status.replace(/_/g, " ")}</span>
                   {p.technologies?.split(",").map(t => t.trim()).filter(Boolean).map(t => <span key={t} className="tag-chip">{t}</span>)}
                 </div>
               </div>

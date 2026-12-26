@@ -20,7 +20,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <TooltipProvider>
-        <Toaster position="top-right" />
+        <Toaster position="bottom-right" />
         <AppRouter />
       </TooltipProvider>
     </ErrorBoundary>

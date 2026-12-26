@@ -75,7 +75,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--lime-deep); out
 .search-box kbd { display: flex; align-items: center; gap: 2px; margin-left: auto; padding: 3px 5px; color: #879087; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); font-size: 9px; }
 .avatar { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--blue-pale); color: #4f6d85; font: 700 10px "Space Grotesk", sans-serif; }
 .avatar.small { flex: 0 0 auto; width: 29px; height: 29px; background: var(--paper-2); color: var(--ink); }
-.avatar.large { width: 48px; height: 48px; font-size: 14px; background: var(--lime); color: var(--ink); }
+.avatar.large { flex: 0 0 48px; width: 48px; height: 48px; font-size: 14px; background: var(--lime); color: var(--ink); }
 .status-dot, .live-dot { display: inline-block; width: 7px; height: 7px; border: 2px solid var(--paper); border-radius: 50%; background: #94c64d; }
 .status-dot { position: absolute; right: -1px; bottom: 0; }
 .live-dot { border: 0; margin-right: 6px; background: #9acc56; box-shadow: 0 0 0 3px rgba(154,204,86,.15); }
@@ -295,6 +295,7 @@ h3 { margin-top: 7px; font: 600 17px "Space Grotesk", sans-serif; letter-spacing
 .student-row > svg { color: #a5afa5; }
 .student-detail { background: #f1f5ef; }
 .detail-profile { display: flex; align-items: center; gap: 12px; }
+.detail-profile > div:not(.avatar) { min-width: 0; }
 .detail-profile > .icon-btn { margin-left: auto; }
 .detail-profile h2 { margin-top: 7px; font: 600 20px "Space Grotesk", sans-serif; letter-spacing: -.06em; }
 .detail-profile p { margin-top: 4px; color: #889488; font-size: 10px; }
