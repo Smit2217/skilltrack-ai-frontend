@@ -1,8 +1,15 @@
 // Signal Glass: data stays independent from the widgets so demo fixtures can be replaced by FastAPI responses without a visual rewrite.
 export const API_URL = (import.meta.env.VITE_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
 
+const STUDENT_TOKEN_KEY = "skilltrack_token";
+const FACULTY_TOKEN_KEY = "skilltrack_faculty_token";
+
+export function getFacultyToken() {
+  return localStorage.getItem(FACULTY_TOKEN_KEY);
+}
+
 export async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const token = localStorage.getItem("skilltrack_token");
+  const token = localStorage.getItem(STUDENT_TOKEN_KEY);
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
@@ -12,7 +19,7 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
     },
   });
   if (response.status === 401 && token) {
-    localStorage.removeItem("skilltrack_token");
+    localStorage.removeItem(STUDENT_TOKEN_KEY);
   }
   if (!response.ok) {
     const body = await response.json().catch(() => null);
@@ -25,10 +32,18 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
   return response.json() as Promise<T>;
 }
 
-export async function facultyRequest<T>(path: string, facultyKey: string): Promise<T> {
-  const response = await fetch(`${API_URL}${path}`, {
-    headers: { "Content-Type": "application/json", "X-Faculty-Key": facultyKey },
-  });
+export async function facultyRequest<T>(path: string, facultyKey?: string): Promise<T> {
+  const facultyToken = localStorage.getItem(FACULTY_TOKEN_KEY);
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (facultyKey) {
+    headers["X-Faculty-Key"] = facultyKey;
+  } else if (facultyToken) {
+    headers["Authorization"] = `Bearer ${facultyToken}`;
+  }
+  const response = await fetch(`${API_URL}${path}`, { headers });
+  if (response.status === 401 || response.status === 403) {
+    if (!facultyKey && facultyToken) localStorage.removeItem(FACULTY_TOKEN_KEY);
+  }
   if (!response.ok) {
     const body = await response.json().catch(() => null);
     throw new Error(typeof body?.detail === "string" ? body.detail : "Faculty request failed");
@@ -37,13 +52,21 @@ export async function facultyRequest<T>(path: string, facultyKey: string): Promi
 }
 
 export type AuthResponse = { access_token: string; token_type: string };
+export type FacultyProfile = { id: number; name: string; email: string; department?: string | null };
+export type FacultyAuthResponse = { access_token: string; token_type: string; faculty: FacultyProfile };
 
 export async function login(email: string, password: string) {
   const result = await apiRequest<AuthResponse>("/api/auth/login", {
     method: "POST",
     body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
   });
-  localStorage.setItem("skilltrack_token", result.access_token);
+  localStorage.setItem(STUDENT_TOKEN_KEY, result.access_token);
+  return result;
+}
+
+export async function demoStudentLogin() {
+  const result = await apiRequest<AuthResponse>("/api/auth/demo-student", { method: "POST" });
+  localStorage.setItem(STUDENT_TOKEN_KEY, result.access_token);
   return result;
 }
 
@@ -62,7 +85,26 @@ export async function registerStudent(payload: {
 }
 
 export function logout() {
-  localStorage.removeItem("skilltrack_token");
+  localStorage.removeItem(STUDENT_TOKEN_KEY);
+}
+
+export async function facultyLogin(email: string, password: string) {
+  const result = await apiRequest<FacultyAuthResponse>("/api/auth/faculty/login", {
+    method: "POST",
+    body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
+  });
+  localStorage.setItem(FACULTY_TOKEN_KEY, result.access_token);
+  return result;
+}
+
+export async function demoFacultyLogin() {
+  const result = await apiRequest<FacultyAuthResponse>("/api/auth/demo-faculty", { method: "POST" });
+  localStorage.setItem(FACULTY_TOKEN_KEY, result.access_token);
+  return result;
+}
+
+export function facultyLogout() {
+  localStorage.removeItem(FACULTY_TOKEN_KEY);
 }
 
 export const skilltrackApi = {
